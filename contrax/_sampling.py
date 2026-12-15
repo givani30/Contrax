@@ -272,11 +272,12 @@ def sample_system(
         raise ValueError(f"n_substeps must be >= 1, got {n_substeps}.")
 
     dt_arr, invalid_period = sample_period(dt)
-    dt_arr = eqx.error_if(
-        dt_arr,
-        invalid_period,
-        "sample_system requires finite dt > 0",
-    )
+    if invalid_period is not False:
+        dt_arr = eqx.error_if(
+            dt_arr,
+            invalid_period,
+            "sample_system requires finite dt > 0",
+        )
     if not isinstance(max_steps, int) or max_steps < 0:
         raise ValueError("max_steps must be a nonnegative integer")
 

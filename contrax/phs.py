@@ -241,7 +241,7 @@ def phs_system(
     )
     return (
         result
-        if dt is None
+        if dt is None or invalid is False
         else eqx.error_if(result, invalid, "dt must be finite and positive")
     )
 

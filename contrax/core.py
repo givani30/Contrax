@@ -166,7 +166,11 @@ def dss(
     A, B, C, D = _lti_arrays(A, B, C, D)
     dt, invalid = _period(dt, A.real.dtype)
     result = DiscLTI(A=A, B=B, C=C, D=D, dt=dt)
-    return eqx.error_if(result, invalid, "dt must be finite and positive")
+    return (
+        result
+        if invalid is False
+        else eqx.error_if(result, invalid, "dt must be finite and positive")
+    )
 
 
 # Reference: Al-Mohy & Higham (2009), "Computing the Frechet Derivative of the
